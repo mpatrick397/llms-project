@@ -3,8 +3,9 @@ Changelog: GMC CRM Agent
 2026-12-09 (prompts)
 - Moved the assistant's system prompt from prompt.txt to src/system_prompt.txt,
   where it's easy to find. The web app sends the same instructions.
-- prompt.txt is now the project brief given to the coding agent (Claude Code):
-  its role and the problem, pointing to the Readme for the rest.
+- prompt.txt is now my prompt to Claude Code for building the project: its
+  role, the problem, the task and three rules, pointing to the Readme for the
+  rest.
 - Fixed: Python lead lists labeled every vehicle "GMC" (C0025's Nissan Rogue
   showed as a GMC Rogue); they now use the real make, as the web app does.
 - Removed the earlier local-model experiment (its agent script, chat-app

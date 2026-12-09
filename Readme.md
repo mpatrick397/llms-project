@@ -154,7 +154,7 @@ Five rules find nearly every labeled customer, plus more the labels don't mark, 
 | [`data/`](data/) | Where `Data List.xlsx` goes for the Python tools. Kept out of git. |
 | [`tests/`](tests/) | Tests for every lead rule and tool in Python. |
 | [`src/system_prompt.txt`](src/system_prompt.txt) | The assistant's system prompt: its job, its rules and how it writes. The web app sends the same text with every question. |
-| [`prompt.txt`](prompt.txt) | The project brief given to the coding agent (Claude Code): what to build, for whom, the rules, and what "done" means. |
+| [`prompt.txt`](prompt.txt) | My prompt to Claude Code for building this project: its role, the problem, the task and the rules. |
 | [`changelog.txt`](changelog.txt) | What changed, and when. |
 
 ## The work behind it
