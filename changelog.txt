@@ -1,5 +1,17 @@
 Changelog: GMC CRM Agent
 
+2026-12-09 (after the presentation)
+- Readme now leads with the instructor's framing: tailored advice from data
+  the dealership already holds, kept on the dealership's computer.
+- Added the real problems from the general manager (VinSolutions modules
+  split by department, follow-up by memory, reports nobody runs), the
+  service-to-sales example, and why the data had to be a stand-in.
+- Added "Why this fits the problem" and "The work behind it" sections.
+- Fixed: the presentation described a vectorized dataset; the data is
+  SQLite with fixed SQL rules. Vector search is planned only for documents.
+- Planned from presentation feedback: customer notes (a digital Rolodex)
+  and an offer tool for approved quote ranges.
+
 2026-12-09
 - Moved the project to GitHub (this repository), replacing the course template.
 - Added the detailed stack diagram (docs/stack-diagram-detailed.png): every
