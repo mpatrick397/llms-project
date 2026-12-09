@@ -92,7 +92,7 @@ The lead board and customer records don't use AI at all: they run the same seven
 | Choice | Instead of | Why |
 |:---|:---|:---|
 | **One web page, shared by link** | A server app or a local install | Nothing to install or host. A salesperson opens a link on a phone or laptop. |
-| **Claude through claude.ai** | Claude through an API key, or a local model | No API key to manage or leak, and no per-question bill to the project: each person uses their own Claude account. A local model was built and tested too (see [For real customer records](#for-real-customer-records)); for a prototype anyone can open, the web app wins. |
+| **Claude through claude.ai** | Claude through an API key, or a local model | No API key to manage or leak, and no per-question bill to the project: each person uses their own Claude account. |
 | **Tools run in the page** | Letting the model read the data directly | Claude never sees the whole dataset. It asks for exactly what it needs, and the page answers with small, specific results, so it can't make up customers it was never shown. |
 | **One agent with tools** | A fixed RAG pipeline, or a team of agents | A fixed pipeline can't hold a step-by-step conversation ("best lease-end lead → their profile → what do I say?"). A team of agents was discussed with Dr. Gleason and ruled out: more cost and more bugs for a problem that doesn't need it. (Singh et al., *Agentic RAG*, §5.1) |
 | **Fixed lead rules on the data** | A vector database, or letting the model write queries | The data is a table of dates, dollars and mileage. "Whose lease ends in 90 days?" needs exact date math, which a vector (meaning-based) search can't do. Fixed rules give the same answer every time and are tested. |
@@ -100,7 +100,7 @@ The lead board and customer records don't use AI at all: they run the same seven
 
 ## The seven lead types
 
-The thresholds are plain numbers, so a sales manager can read and change them. They live in [`src/web/index.html`](src/web/index.html) for the web app, and in [`tools/crm_tools.py`](tools/crm_tools.py) for the local version.
+The thresholds are plain numbers, so a sales manager can read and change them. They live in [`src/web/index.html`](src/web/index.html).
 
 | Lead type | Who counts | Ranked by |
 |:---|:---|:---|
@@ -141,36 +141,19 @@ The web app loads it as two JSON files in [`src/web/`](src/web/), made with [`ex
 
 Five rules find nearly every labeled customer, plus more the labels don't mark, which is fine for a call list. Two need work: the Trade-Up and Referral thresholds don't match how the data defines those customers, so they're the first thresholds for a sales manager to review.
 
-**Privacy note:** in the web app, the question and the tool results (the customer rows Claude asks for) go to Claude through claude.ai. That's fine for stand-in data. For real customer records, use the local version below.
-
-## For real customer records
-
-Buying a car takes a lot of personal data, so a dealership's real records shouldn't leave the building. This repository also holds a **local version** of the same assistant, where nothing goes to the cloud:
-
-- **Model:** Qwen3 8B, run on the dealership's own computer with Ollama
-- **Chat app and harness:** Open WebUI, with a login for each salesperson
-- **Tools and lead rules:** the same four tools and seven rules, in Python ([`tools/`](tools/)), reading a SQLite database
-
-Setup: [`docs/openwebui_setup.md`](docs/openwebui_setup.md). Diagram: [`docs/stack-diagram-detailed.png`](docs/stack-diagram-detailed.png). The trade-off: a small local model is less reliable at chaining tools than Claude, and it needs a computer with 16 GB of RAM.
-
-Tests for the Python tools and lead rules (no model needed):
-
-```bash
-pip install -r requirements.txt
-pytest tests/
-```
+**Privacy note:** in the web app, the question and the tool results (the customer rows Claude asks for) go to Claude through claude.ai. That's why the app runs on stand-in data, not real customer records.
 
 ## Project layout
 
 | Path | What's in it |
 |:---|:---|
 | [`src/web/`](src/web/) | **The web app:** `index.html` (the page, its lead rules and its four tools), `customers.json` and `visits.json` (the data it loads, from `Data List.xlsx`), and `export_data.py` (makes those files). |
-| [`docs/`](docs/) | Stack diagrams (`stack-diagram-web.png` for the web app, `stack-diagram-detailed.png` for the local version), the stack breakdown, the Open WebUI setup guide, links, and the earlier Claude API notebook (`archive/`). |
-| [`tools/`](tools/) | The local version's tools and lead rules (`crm_tools.py`) and its Open WebUI tool file. |
-| [`src/agent.py`](src/agent.py) | The local version from the command line, for testing. |
+| [`docs/`](docs/) | The stack diagram (`stack-diagram-web.png`), the stack breakdown, links, and earlier work: the Claude API notebook (`archive/`), an earlier diagram, and an Ollama + Open WebUI setup guide. |
+| [`tools/`](tools/) | The lead rules and tools in Python (`crm_tools.py`), from the earlier Ollama + Open WebUI build. |
+| [`src/agent.py`](src/agent.py) | The earlier command-line version of the agent. |
 | [`knowledge/`](knowledge/) | `playbook.json` (talking points per lead type) and `lead_rules.md`. |
-| [`data/`](data/) | Where `Data List.xlsx` goes for the local version. Kept out of git. |
-| [`tests/`](tests/) | Tests for every lead rule and tool in the local version. |
+| [`data/`](data/) | Where `Data List.xlsx` goes for the Python tools. Kept out of git. |
+| [`tests/`](tests/) | Tests for every lead rule and tool in Python. |
 | [`prompt.txt`](prompt.txt) | The assistant's instructions. |
 | [`changelog.txt`](changelog.txt) | What changed, and when. |
 
@@ -191,7 +174,7 @@ pytest tests/
 - **Two lead rules need tuning.** Trade-Up Candidate and Referral Prompt miss most of the customers the data labels that way (see [About the data](#about-the-data)).
 - **Stand-in data.** The dataset is designed to look like the dealership's records, but it isn't real customers.
 - **Needs a claude.ai account.** Each person's questions use their own Claude usage, and the page asks permission the first time.
-- **Customer rows go to Claude.** Fine for stand-in data; real records belong in the local version.
+- **Customer rows go to Claude.** Fine for stand-in data; real customer records shouldn't be used in this app.
 - **Fixed thresholds.** A lease ending in 181 days isn't a Lease-End lead. The numbers are starting points until a sales manager reviews them.
 - **No inventory, trade-in values or pricing yet.** The assistant says so instead of guessing.
 
@@ -200,7 +183,6 @@ pytest tests/
 - **Customer notes — a digital Rolodex.** A place to save what a salesperson learns about each customer (family, where they're from, what they care about) and a tool to read it back before a call. People like talking about their families when they're making a big decision; this makes every salesperson remember like the best one.
 - **An offer tool.** Give a salesperson an approved quote range within the store's pricing rules (for example, relative to MSRP), so a deal can close on one call without waiting on a manager. Suggested by a classmate during the presentation.
 - **Tune the Trade-Up and Referral thresholds** with a sales manager, and re-run the check above.
-- **Real records** in the local version.
 - **Inventory and trade-in values** as new tools.
 - **The store's documents** (sales scripts, incentive PDFs, warranty policies), searchable by meaning. This is where a vector database earns its place.
 
