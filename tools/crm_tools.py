@@ -116,9 +116,9 @@ def find_leads(db, lead_type, limit=10, today=None):
     rows = run_rule(db, lt, today)
     out = []
     for r in rows[:limit]:
-        c = db.execute("SELECT Vehicle_Year, Model, Finance_Type FROM customers WHERE Customer_ID = ?",
+        c = db.execute("SELECT Vehicle_Year, Make, Model, Finance_Type FROM customers WHERE Customer_ID = ?",
                        (r["Customer_ID"],)).fetchone()
-        out.append({"customer_id": r["Customer_ID"], "vehicle": f"{c['Vehicle_Year']} GMC {c['Model']}",
+        out.append({"customer_id": r["Customer_ID"], "vehicle": f"{c['Vehicle_Year']} {c['Make'] or 'GMC'} {c['Model']}",
                     "finance": c["Finance_Type"], "reason": r["reason"]})
     return json.dumps({"lead_type": lt, "total_matching": len(rows), "customers": out})
 

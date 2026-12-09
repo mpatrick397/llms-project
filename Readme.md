@@ -79,7 +79,7 @@ The whole app is one web page. Everything runs in the browser except the model, 
 One question, start to finish:
 
 1. **Ask.** The salesperson types a question into the chat on the page.
-2. **Add context.** The page sends Claude the question, the last 12 turns of the chat, and its instructions: today's date and the rules (look it up first, never invent customers, get the playbook before drafting, use customer IDs).
+2. **Add context.** The page sends Claude the question, the last 12 turns of the chat, and its instructions: today's date and the rules (look it up first, never invent customers, get the playbook before drafting, use customer IDs). The full system prompt is in [`src/system_prompt.txt`](src/system_prompt.txt).
 3. **Decide.** Claude decides whether it needs store data. If it does, it asks for one of the four tools.
 4. **Look it up.** The page runs that tool itself, in the browser, against the dealership data loaded into the page, and sends the result back to Claude.
 5. **Repeat or answer.** Claude asks for another tool, or writes the answer: a ranked list with reasons, or a draft text. The answer streams into the chat, and customer IDs in it open the record panel.
@@ -154,7 +154,8 @@ Five rules find nearly every labeled customer, plus more the labels don't mark, 
 | [`knowledge/`](knowledge/) | `playbook.json` (talking points per lead type) and `lead_rules.md`. |
 | [`data/`](data/) | Where `Data List.xlsx` goes for the Python tools. Kept out of git. |
 | [`tests/`](tests/) | Tests for every lead rule and tool in Python. |
-| [`prompt.txt`](prompt.txt) | The assistant's instructions. |
+| [`src/system_prompt.txt`](src/system_prompt.txt) | The assistant's system prompt: its job, its rules and how it writes. The web app sends the same text with every question. |
+| [`prompt.txt`](prompt.txt) | The project brief given to the coding agent (Claude Code): what to build, for whom, the rules, and what "done" means. |
 | [`changelog.txt`](changelog.txt) | What changed, and when. |
 
 ## The work behind it

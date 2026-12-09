@@ -30,7 +30,7 @@ Docker only: the container can't see your Desktop unless you mount it. Add
 
 1. **Workspace > Models > +**
 2. Name: **Patrick GMC Sales Assistant**. Base model: **qwen3:8b**.
-3. System prompt: paste all of `prompt.txt` (Open WebUI fills in `{{CURRENT_DATE}}`).
+3. System prompt: paste all of `src/system_prompt.txt` (Open WebUI fills in `{{CURRENT_DATE}}`).
 4. Tools: tick **GMC CRM Tools**.
 5. Advanced params: set **Function Calling** to **Native**.
 6. Save.

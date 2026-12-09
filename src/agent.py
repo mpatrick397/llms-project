@@ -32,7 +32,7 @@ DATA_FILE = os.path.join(ROOT, "data", "Data List.xlsx")
 TODAY = date.today().isoformat()
 db = crm_tools.load_data(DATA_FILE)
 
-with open(os.path.join(ROOT, "prompt.txt")) as f:
+with open(os.path.join(ROOT, "src", "system_prompt.txt")) as f:
     SYSTEM = f.read().replace("{{CURRENT_DATE}}", TODAY)
 
 
