@@ -1,31 +1,18 @@
-# Never commit a key. The pre-commit hook in .githooks/ is the backstop, but
-# this is the first line of defence.
-.env
-.env.*
-!.env.example
-*.key
-secrets.*
-
 # Python
 __pycache__/
-*.py[cod]
+*.pyc
 .venv/
-venv/
-*.egg-info/
-dist/
-build/
-
-# Tooling
 .pytest_cache/
-.ruff_cache/
-.coverage
-htmlcov/
 
-# Editors / OS
+# Customer data never goes in git. Put Data List.xlsx in data/ locally.
+data/*.xlsx
+data/*.csv
+
+# Secrets
+.env
+*.key
+
+# OS / editors
+.DS_Store
 .vscode/
 .idea/
-.DS_Store
-
-# Model output you generated but should not version. Delete this line if your
-# project's outputs ARE the artifact -- some are.
-outputs/

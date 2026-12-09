@@ -1,0 +1,30 @@
+Changelog: GMC CRM Agent
+
+2026-12-01 (evening)
+- Switched the interface to Open WebUI: it runs the chat, the tool calling, and user logins.
+- Added tools/openwebui_gmc_crm.py (wraps crm_tools.py for Open WebUI) and docs/openwebui_setup.md.
+- Removed the Gradio app. src/agent.py stays as a command-line test version.
+- prompt.txt now uses {{CURRENT_DATE}} so it pastes straight into Open WebUI.
+- Updated the stack diagram, stack breakdown and pitch deck.
+
+2026-12-01 (later)
+- Switched to a local model (Qwen3 8B via Ollama) so customer data never leaves the store.
+- Rewrote src/agent.py as a local tool loop; app.py now serves the chat locally.
+- Moved the Claude API notebook to docs/archive.
+- Updated the stack diagram, stack breakdown and pitch deck for the local stack.
+
+2026-12-01
+- Organized the project into src, tools, knowledge, data, tests, docs.
+- Moved the tools into tools/crm_tools.py and the system prompt into prompt.txt.
+- Added tests/test_tools.py (all 7 lead rules plus each tool).
+- Added calculate_payment tool.
+- Built the pitch deck (problem, competition, solution, stack).
+
+2026-11-30
+- Built the web prototype (lead board, chat, customer record panel).
+- Built the Colab notebook: SQLite data load, lead rules, 3 tools, Claude agent, Gradio chat.
+- Wrote the stack breakdown and stack diagram.
+- Chose the Claude API over a local model.
+
+2026-11-12
+- Week 11: found the data (Data List.xlsx), loaded it in Colab, chose single-agent RAG (Singh et al. 5.1), listed the tools.

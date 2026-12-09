@@ -1,2 +1,5 @@
-anthropic>=0.70
-pytest>=8.0
+ollama
+pandas
+openpyxl
+pydantic
+pytest
