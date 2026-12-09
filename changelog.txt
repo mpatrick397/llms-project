@@ -1,5 +1,13 @@
 Changelog: GMC CRM Agent
 
+2026-12-09
+- Moved the project to GitHub (this repository), replacing the course template.
+- Added the detailed stack diagram (docs/stack-diagram-detailed.png): every
+  step from the salesperson's question to their review of the answer.
+- Rewrote the Readme: the problem, how it works, why each piece was chosen
+  over the alternative, the lead types and tools, privacy, setup for
+  macOS and Windows, known limits and next steps.
+
 2026-12-01 (evening)
 - Switched the interface to Open WebUI: it runs the chat, the tool calling, and user logins.
 - Added tools/openwebui_gmc_crm.py (wraps crm_tools.py for Open WebUI) and docs/openwebui_setup.md.
