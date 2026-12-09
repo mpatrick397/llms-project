@@ -1,7 +1,7 @@
 """The four tools the GMC CRM agent can call, plus the data loader and lead rules.
 
 Plain functions: they take a SQLite connection and return JSON strings.
-src/agent.py hands them to the local model as tools.
+tests/test_tools.py checks them; the web app runs the same rules in JavaScript.
 """
 import json
 import os

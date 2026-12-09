@@ -1,5 +1,3 @@
-ollama
 pandas
 openpyxl
-pydantic
 pytest

@@ -148,9 +148,8 @@ Five rules find nearly every labeled customer, plus more the labels don't mark, 
 | Path | What's in it |
 |:---|:---|
 | [`src/web/`](src/web/) | **The web app:** `index.html` (the page, its lead rules and its four tools), `customers.json` and `visits.json` (the data it loads, from `Data List.xlsx`), and `export_data.py` (makes those files). |
-| [`docs/`](docs/) | The stack diagram (`stack-diagram-web.png`), the stack breakdown, links, and earlier work: the Claude API notebook (`archive/`), an earlier diagram, and an Ollama + Open WebUI setup guide. |
-| [`tools/`](tools/) | The lead rules and tools in Python (`crm_tools.py`), from the earlier Ollama + Open WebUI build. |
-| [`src/agent.py`](src/agent.py) | The earlier command-line version of the agent. |
+| [`docs/`](docs/) | The stack diagram (`stack-diagram-web.png`), links, and the earlier Claude API notebook (`archive/`). |
+| [`tools/`](tools/) | The lead rules and tools in Python (`crm_tools.py`), checked by the tests. |
 | [`knowledge/`](knowledge/) | `playbook.json` (talking points per lead type) and `lead_rules.md`. |
 | [`data/`](data/) | Where `Data List.xlsx` goes for the Python tools. Kept out of git. |
 | [`tests/`](tests/) | Tests for every lead rule and tool in Python. |
@@ -163,11 +162,11 @@ Five rules find nearly every labeled customer, plus more the labels don't mark, 
 | When | What | Where |
 |:---|:---|:---|
 | Nov 12 | Found the data, loaded it in Colab, chose single-agent RAG, listed the tools | [`changelog.txt`](changelog.txt) |
-| Nov 30 | First stack diagram; instructor feedback asked for a tool behind every box and line, and a decision on API vs. local | [`docs/GMC-CRM-Stack-Breakdown.docx`](docs/GMC-CRM-Stack-Breakdown.docx), [`docs/stack-diagram.png`](docs/stack-diagram.png) |
+| Nov 30 | First stack diagram; instructor feedback asked for a tool behind every box and line, and a decision on API vs. local | [`changelog.txt`](changelog.txt) |
 | Nov 30 | Working prototype on the Claude API: SQLite, lead rules, tools, Gradio chat | [`docs/archive/`](docs/archive/) |
 | Nov 30 | The web app: lead board, chat, customer records | [`src/web/`](src/web/), [live](https://claude.ai/artifact/PeVx5Qziip7VDqnDpRJuEm) |
-| Dec 1 | Local version: Qwen3 8B in Ollama, Open WebUI as the chat app and harness, tests | [`tools/`](tools/), [`tests/`](tests/), [`docs/openwebui_setup.md`](docs/openwebui_setup.md) |
-| Dec 1–8 | Pitch deck, presentation (Dec 3), detailed stack diagram | [`docs/stack-diagram-detailed.png`](docs/stack-diagram-detailed.png), [`docs/links.txt`](docs/links.txt) |
+| Dec 1 | Lead rules and tools in Python, with tests | [`tools/`](tools/), [`tests/`](tests/) |
+| Dec 1–8 | Pitch deck and presentation (Dec 3) | [`docs/links.txt`](docs/links.txt) |
 | Dec 9 | Final version centered on the web app, now running on `Data List.xlsx`; new stack diagram; lead rules checked against the data's labels | [`docs/stack-diagram-web.png`](docs/stack-diagram-web.png), [About the data](#about-the-data) |
 
 ## Known limits

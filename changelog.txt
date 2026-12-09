@@ -2,12 +2,13 @@ Changelog: GMC CRM Agent
 
 2026-12-09 (prompts)
 - Moved the assistant's system prompt from prompt.txt to src/system_prompt.txt,
-  next to the code that uses it. src/agent.py and the Open WebUI guide point
-  to the new place.
+  where it's easy to find. The web app sends the same instructions.
 - prompt.txt is now the project brief given to the coding agent (Claude Code):
   its role, the problem, the task, the rules, and what "done" means.
 - Fixed: Python lead lists labeled every vehicle "GMC" (C0025's Nissan Rogue
   showed as a GMC Rogue); they now use the real make, as the web app does.
+- Removed the earlier local-model experiment (its agent script, chat-app
+  tool, setup guide and diagrams). It isn't part of this project.
 
 2026-12-09 (final)
 - The web app is now the final project. Rewrote the Readme around it and
@@ -19,8 +20,6 @@ Changelog: GMC CRM Agent
   Lease-End 34/34, Aging Vehicle 38/38, Loan Payoff 34/34, Service-to-Sales
   16/16, First-Time Buyer 33/34, Trade-Up 20/48, Referral 3/40. Trade-Up and
   Referral thresholds need review.
-- The local version (Ollama + Open WebUI) stays in the repo as the path for
-  real customer records.
 
 2026-12-09 (after the presentation)
 - Readme now leads with the instructor's framing: tailored advice from data
@@ -36,36 +35,23 @@ Changelog: GMC CRM Agent
 
 2026-12-09
 - Moved the project to GitHub (this repository), replacing the course template.
-- Added the detailed stack diagram (docs/stack-diagram-detailed.png): every
-  step from the salesperson's question to their review of the answer.
 - Rewrote the Readme: the problem, how it works, why each piece was chosen
   over the alternative, the lead types and tools, privacy, setup for
   macOS and Windows, known limits and next steps.
-
-2026-12-01 (evening)
-- Switched the interface to Open WebUI: it runs the chat, the tool calling, and user logins.
-- Added tools/openwebui_gmc_crm.py (wraps crm_tools.py for Open WebUI) and docs/openwebui_setup.md.
-- Removed the Gradio app. src/agent.py stays as a command-line test version.
-- prompt.txt now uses {{CURRENT_DATE}} so it pastes straight into Open WebUI.
-- Updated the stack diagram, stack breakdown and pitch deck.
-
-2026-12-01 (later)
-- Switched to a local model (Qwen3 8B via Ollama) so customer data never leaves the store.
-- Rewrote src/agent.py as a local tool loop; app.py now serves the chat locally.
-- Moved the Claude API notebook to docs/archive.
-- Updated the stack diagram, stack breakdown and pitch deck for the local stack.
 
 2026-12-01
 - Organized the project into src, tools, knowledge, data, tests, docs.
 - Moved the tools into tools/crm_tools.py and the system prompt into prompt.txt.
 - Added tests/test_tools.py (all 7 lead rules plus each tool).
 - Added calculate_payment tool.
+- Moved the Claude API notebook to docs/archive.
 - Built the pitch deck (problem, competition, solution, stack).
 
 2026-11-30
 - Built the web prototype (lead board, chat, customer record panel).
 - Built the Colab notebook: SQLite data load, lead rules, 3 tools, Claude agent, Gradio chat.
-- Wrote the stack breakdown and stack diagram.
+- Wrote the first stack breakdown and stack diagram (since replaced by
+  docs/stack-diagram-web.png).
 - Chose the Claude API over a local model.
 
 2026-11-12
