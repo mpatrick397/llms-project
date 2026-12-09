@@ -1,5 +1,18 @@
 Changelog: GMC CRM Agent
 
+2026-12-09 (final)
+- The web app is now the final project. Rewrote the Readme around it and
+  drew a new stack diagram for it (docs/stack-diagram-web.png): one page in
+  the browser, Claude through claude.ai, tools running in the page.
+- The web app now runs on Data List.xlsx (300 customers, 1,476 service
+  visits) instead of a generated sample.
+- Checked the lead rules against the data's Seeded_Lead_Type labels:
+  Lease-End 34/34, Aging Vehicle 38/38, Loan Payoff 34/34, Service-to-Sales
+  16/16, First-Time Buyer 33/34, Trade-Up 20/48, Referral 3/40. Trade-Up and
+  Referral thresholds need review.
+- The local version (Ollama + Open WebUI) stays in the repo as the path for
+  real customer records.
+
 2026-12-09 (after the presentation)
 - Readme now leads with the instructor's framing: tailored advice from data
   the dealership already holds, kept on the dealership's computer.

@@ -172,7 +172,7 @@ header.top { display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
 (() => {
 // ---------- Data ----------
 let CUSTOMERS = [], VISITS = [], BY_ID = new Map(), VISITS_BY_ID = new Map();
-const IS_SAMPLE = true; // set to false when the real Data List.xlsx is loaded
+const IS_SAMPLE = false; // Data List.xlsx (dealership-designed stand-in data) is loaded
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
